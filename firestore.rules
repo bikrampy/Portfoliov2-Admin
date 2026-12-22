@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// Paste this file into the Firebase console: Firestore Database > Rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Only this account can change content. Use the same user ID as
+    // VITE_ADMIN_UID in .env.local.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == 'B20wKavWBeZA0ca4r2jh9MT7EAu1';
+    }
+
+    // Everything the public site shows. Anyone can read it; nobody can delete
+    // it, not even the admin, so it can't be wiped by accident.
+    match /portfolio/content {
+      allow get: if true;
+      allow create, update: if isAdmin();
+    }
+
+    // Anything not listed above is refused.
+  }
+}

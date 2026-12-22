@@ -1,0 +1,23 @@
+/* tokens.css - the shared colours, fonts and borders. Same look as the public
+   site (frontend/src/assets/css/tokens.css). Loaded first (see main.jsx). */
+
+:root {
+    color-scheme: dark;
+
+    /* Colours */
+    --color-page-bg: #0b0d0e;
+    --color-white: #fff;
+    --color-text-muted: #b3b3b3;
+    --color-surface: #1a1b1c;
+    --color-surface-hover: #2a2b2c;
+    --color-border: #444;
+    --color-border-hover: #888;
+    --color-error: #ff8a80;
+
+    /* Borders */
+    --border-dashed: 1.5px dashed var(--color-border);
+
+    /* Fonts */
+    --font-sans: Figtree, sans-serif;
+    --font-mono: "Geist Mono", monospace;
+}

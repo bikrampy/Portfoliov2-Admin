@@ -1,0 +1,7 @@
+.message {
+    margin: 16px 0;
+}
+
+.message-error {
+    color: var(--color-error);
+}

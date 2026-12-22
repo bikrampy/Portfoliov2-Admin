@@ -1,0 +1,19 @@
+.dashboard-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding-bottom: 16px;
+    border-bottom: var(--border-dashed);
+}
+
+.dashboard-title {
+    margin: 0;
+    font-size: 20px;
+}
+
+.dashboard-user {
+    margin-left: auto;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}

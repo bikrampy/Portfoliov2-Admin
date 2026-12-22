@@ -1,0 +1,39 @@
+/* index.css - global styles. The fonts are loaded by the <link> in index.html. */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--color-page-bg);
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+}
+
+#root {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 24px 18px;
+}
+
+h1,
+h2 {
+    color: var(--color-white);
+    font-family: var(--font-mono);
+    font-weight: 500;
+}
+
+code {
+    color: var(--color-white);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    /* Long values, like a user ID, wrap instead of overflowing on phones. */
+    overflow-wrap: anywhere;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 2px;
+}

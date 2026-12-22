@@ -1,0 +1,11 @@
+.card {
+    max-width: 460px;
+    margin: 12vh auto 0;
+    padding: 24px;
+    border: var(--border-dashed);
+}
+
+.card-title {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
