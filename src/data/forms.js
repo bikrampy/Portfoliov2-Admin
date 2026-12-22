@@ -7,7 +7,9 @@
 //   checkbox, color, timeZone, icon
 //   url              a web address (https://...)
 //   link             a web address, mailto:, tel: or a file of the site
-//   image            a web address or a file of the site
+//   image            { maxWidth }: an uploaded image, a web address or a file of
+//                    the site. Uploads are shown at most maxWidth pixels wide:
+//                    about 3x their size on the site, for sharp screens.
 //   socialLink       one social link, saved as its id
 //   socialLinks      several social links in order, saved as their ids
 //   group            { fields }: an object
@@ -37,7 +39,7 @@ const PROFILE = {
             type: "timeZone",
             hint: "For the clock next to your location, e.g. Asia/Kolkata.",
         },
-        { name: "image", label: "Photo", type: "image" },
+        { name: "image", label: "Photo", type: "image", maxWidth: 336 },
         {
             name: "availability",
             label: "Status",
@@ -162,7 +164,7 @@ const EXPERIENCE = {
             hint: "For example: Completed",
         },
         { name: "url", label: "Company website", type: "url" },
-        { name: "logo", label: "Logo", type: "image" },
+        { name: "logo", label: "Logo", type: "image", maxWidth: 144 },
     ],
 };
 
@@ -180,7 +182,13 @@ const PROJECTS = {
             hint: "One per line.",
             optional: true,
         },
-        { name: "banner", label: "Banner", type: "image" },
+        {
+            name: "banner",
+            label: "Banner",
+            type: "image",
+            maxWidth: 1280,
+            hint: "Wide images fit best, for example 1280 x 720.",
+        },
         { name: "live", label: "Live site", type: "url" },
         {
             name: "repo",

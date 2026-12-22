@@ -2,6 +2,7 @@ import { useFormContext } from "../../hooks/useFormContext";
 import ColorInput from "./ColorInput";
 import GroupField from "./GroupField";
 import IconInput from "./IconInput";
+import ImageInput from "./ImageInput";
 import ListField from "./ListField";
 import SocialLinksInput from "./SocialLinksInput";
 import "../../assets/css/Field.css";
@@ -69,7 +70,7 @@ const INPUTS = {
     text: TextInput,
     url: TextInput,
     link: TextInput,
-    image: TextInput,
+    image: ImageInput,
     textarea: TextArea,
     lines: LinesInput,
     timeZone: TimeZoneInput,
@@ -128,6 +129,7 @@ const Field = ({ field, value, onChange, path }) => {
                 id={id}
                 value={value}
                 onChange={onChange}
+                {...(field.maxWidth && { maxWidth: field.maxWidth })}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={describedBy.join(" ") || undefined}
             />

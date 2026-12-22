@@ -19,6 +19,8 @@ const SectionForm = ({ form, content, draft, onChange, onDiscard, onSave }) => {
     const [showErrors, setShowErrors] = useState(false);
     const [attempts, setAttempts] = useState(0);
     const [saving, setSaving] = useState(false);
+    const [uploading, setUploading] = useState(false);
+    const locked = saving || uploading;
     const [saveError, setSaveError] = useState("");
     const [saved, setSaved] = useState(false);
 
@@ -71,16 +73,18 @@ const SectionForm = ({ form, content, draft, onChange, onDiscard, onSave }) => {
     return (
         <form ref={formRef} onSubmit={save} noValidate>
             <h2 className="form-title">{title}</h2>
-            <FormContext value={{ errors, socialLinks: content.socialLinks }}>
-                <fieldset className="form-fields" disabled={saving}>
+            <FormContext
+                value={{ errors, socialLinks: content.socialLinks, setUploading }}
+            >
+                <fieldset className="form-fields" disabled={locked}>
                     <Field field={field} value={value} onChange={change} path="" />
                 </fieldset>
             </FormContext>
             <div className="form-bar">
-                <Button type="submit" disabled={!hasChanges || saving}>
+                <Button type="submit" disabled={!hasChanges || locked}>
                     {saving ? "Saving..." : "Save"}
                 </Button>
-                <Button onClick={discard} disabled={!hasChanges || saving}>
+                <Button onClick={discard} disabled={!hasChanges || locked}>
                     Discard changes
                 </Button>
                 {hasErrors && (
@@ -89,8 +93,9 @@ const SectionForm = ({ form, content, draft, onChange, onDiscard, onSave }) => {
                     </Message>
                 )}
                 {saveError && <Message tone="error">{saveError}</Message>}
+                {uploading && <Message>Uploading the image...</Message>}
                 {saved && !hasChanges && <Message>Saved.</Message>}
-                {hasChanges && !hasErrors && !saveError && !saving && (
+                {hasChanges && !hasErrors && !saveError && !locked && (
                     <Message>You have unsaved changes.</Message>
                 )}
             </div>

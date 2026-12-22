@@ -1,0 +1,16 @@
+.image-input {
+    margin-top: 6px;
+}
+
+.image-preview {
+    display: block;
+    max-width: min(100%, 300px);
+    max-height: 170px;
+    margin-bottom: 8px;
+    border: 1px solid var(--color-border);
+}
+
+.image-input .message {
+    margin: 8px 0 0;
+    font-size: 14px;
+}
