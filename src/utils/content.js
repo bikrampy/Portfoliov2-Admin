@@ -1,7 +1,12 @@
 // The only file that reads and writes the portfolio content in Firestore. It is
 // all in one document, portfolio/content, so the public site needs just one
 // read per visit.
-import { doc, getDoc, runTransaction } from "firebase/firestore/lite";
+import {
+    doc,
+    getDoc,
+    runTransaction,
+    updateDoc,
+} from "firebase/firestore/lite";
 import { db } from "../firebase";
 
 const contentRef = () => doc(db, "portfolio", "content");
@@ -21,3 +26,8 @@ export const createContent = (content) =>
         transaction.set(contentRef(), content);
         return content;
     });
+
+// Replaces one part of the content, e.g. "skills". The other parts stay as they
+// are.
+export const savePart = (part, value) =>
+    updateDoc(contentRef(), { [part]: value });

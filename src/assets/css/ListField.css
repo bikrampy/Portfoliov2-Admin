@@ -1,0 +1,71 @@
+.list {
+    margin-bottom: 18px;
+}
+
+.list-title {
+    margin: 0 0 6px;
+    color: var(--color-white);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.list-items {
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.list-item {
+    margin-top: 6px;
+    border: 1px solid var(--color-surface-hover);
+}
+
+.list-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+}
+
+.list-toggle,
+.list-name {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 6px;
+    color: var(--color-white);
+    overflow-wrap: anywhere;
+}
+
+.list-toggle {
+    background: none;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.list-toggle svg,
+.list-name svg {
+    flex: none;
+}
+
+.list-buttons {
+    display: flex;
+    flex: none;
+    gap: 4px;
+}
+
+.list-buttons .btn {
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+}
+
+.list-body {
+    padding: 12px 14px 0;
+    border-top: 1px solid var(--color-surface-hover);
+}

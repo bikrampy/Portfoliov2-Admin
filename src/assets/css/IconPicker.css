@@ -1,0 +1,89 @@
+.icon-input {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.icon-current {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-white);
+}
+
+.icon-current svg {
+    font-size: 24px;
+}
+
+.icon-input .btn[aria-invalid] {
+    border-color: var(--color-error);
+}
+
+.icon-picker {
+    width: min(760px, calc(100vw - 24px));
+    height: min(640px, calc(100vh - 24px));
+    padding: 16px;
+    background: var(--color-page-bg);
+    color: var(--color-text-muted);
+    border: var(--border-dashed);
+}
+
+.icon-picker::backdrop {
+    background: #000a;
+}
+
+.icon-picker-header {
+    position: sticky;
+    top: -16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 0 8px;
+    margin-top: -16px;
+    background: var(--color-page-bg);
+}
+
+.icon-picker-header .input {
+    flex: 1 1 180px;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+}
+
+.icon-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.icon-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 12px 6px;
+    background: var(--color-surface);
+    color: var(--color-white);
+    border: 1px solid transparent;
+    font: 12px/1.3 var(--font-sans);
+    cursor: pointer;
+}
+
+.icon-result:hover {
+    border-color: var(--color-border-hover);
+}
+
+.icon-result svg {
+    font-size: 26px;
+}
+
+.icon-result span {
+    max-width: 100%;
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+    text-align: center;
+}

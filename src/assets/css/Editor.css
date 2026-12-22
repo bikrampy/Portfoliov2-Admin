@@ -1,0 +1,53 @@
+.editor {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 24px;
+}
+
+.editor-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-self: start;
+    position: sticky;
+    top: 24px;
+}
+
+.editor-menu a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    border: 1.5px dashed transparent;
+}
+
+.editor-menu a:hover {
+    color: var(--color-white);
+}
+
+.editor-menu a[aria-current] {
+    color: var(--color-white);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+}
+
+.editor-unsaved {
+    color: var(--color-unsaved);
+    font-size: 10px;
+}
+
+@media (max-width: 760px) {
+    .editor {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .editor-menu {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}

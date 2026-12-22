@@ -13,6 +13,7 @@
     --color-border: #444;
     --color-border-hover: #888;
     --color-error: #ff8a80;
+    --color-unsaved: #34d399; /* same green as the site's status dot */
 
     /* Borders */
     --border-dashed: 1.5px dashed var(--color-border);

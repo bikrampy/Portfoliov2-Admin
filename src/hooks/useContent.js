@@ -1,11 +1,23 @@
 import { useCallback, useEffect, useState } from "react";
-import { createContent, loadContent } from "../utils/content";
+import { createContent, loadContent, savePart } from "../utils/content";
 import { contentErrorMessage } from "../utils/errors";
+
+const isSame = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+const without = (object, key) => {
+    const copy = { ...object };
+    delete copy[key];
+    return copy;
+};
 
 // The portfolio content. `status` is "loading", "empty" (nothing imported yet),
 // "ready" or "error" (it couldn't be loaded).
+//
+// `content` is what is saved in Firestore. `drafts` holds the parts you have
+// changed but not saved yet, e.g. { skills: [...] }.
 export const useContent = () => {
     const [state, setState] = useState({ status: "loading", content: null });
+    const [drafts, setDrafts] = useState({});
     const [importing, setImporting] = useState(false);
     const [error, setError] = useState("");
 
@@ -44,5 +56,40 @@ export const useContent = () => {
         }
     }, []);
 
-    return { ...state, error, importing, importContent };
+    // Changing a part back to what is saved removes its draft.
+    const changePart = (part, value) =>
+        setDrafts((current) =>
+            isSame(value, state.content[part])
+                ? without(current, part)
+                : { ...current, [part]: value },
+        );
+
+    const discardPart = (part) =>
+        setDrafts((current) => without(current, part));
+
+    // Returns an error message, or "" when it was saved.
+    const saveContentPart = async (part, value) => {
+        try {
+            await savePart(part, value);
+        } catch (err) {
+            return contentErrorMessage(err);
+        }
+        setState((current) => ({
+            ...current,
+            content: { ...current.content, [part]: value },
+        }));
+        setDrafts((current) => without(current, part));
+        return "";
+    };
+
+    return {
+        ...state,
+        error,
+        importing,
+        importContent,
+        drafts,
+        changePart,
+        discardPart,
+        savePart: saveContentPart,
+    };
 };
