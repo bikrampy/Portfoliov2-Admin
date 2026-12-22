@@ -1,7 +1,7 @@
 # Portfolio Admin
 
 The admin panel for my portfolio. Content is saved in Firestore, and only one
-Google account can change it. Images are uploaded to Cloudinary.
+Google account can change it. Images and the resume are uploaded to Cloudinary.
 
 ## First-time setup
 
@@ -47,12 +47,14 @@ label may differ slightly.
    the whole of `firestore.rules`, and click **Publish**.
 4. Restart `npm run dev`, log in, and click **Import content**.
 
-### 6. Turn on image uploads
+### 6. Turn on uploads
 
 1. Create a free account at https://cloudinary.com.
 2. Open **Settings > API Keys**. Copy the cloud name, API key and API secret into
    the three `CLOUDINARY_...` lines of `.env.local`.
-3. Restart `npm run dev` and upload an image.
+3. Under **Settings > Security**, turn on **Allow delivery of PDF and ZIP files**.
+   Without it, visitors can't open an uploaded resume.
+4. Restart `npm run dev` and upload an image.
 
 ## Commands
 
@@ -67,8 +69,8 @@ label may differ slightly.
 - The Cloudinary API secret stays on the server. The browser only gets a
   permission to upload, and only when the admin is logged in
   (`server/signUpload.js`).
-- Replacing an image doesn't delete the old one from Cloudinary. You can delete
-  it there, in the `portfolio` folder.
+- Replacing an image or PDF doesn't delete the old one from Cloudinary. You can
+  delete it there, in the `portfolio` folder.
 - `.env.local` is never committed. `.env.example` lists the names only.
 - What protects the content is `firestore.rules`, not the login screen. If you
   change that file, publish it in Firebase again.

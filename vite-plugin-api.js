@@ -14,7 +14,8 @@ export const apiPlugin = () => ({
         server.middlewares.use("/api/sign-upload", async (req, res, next) => {
             if (req.method !== "POST") return next();
             try {
-                const request = new Request("http://localhost/api/sign-upload", {
+                const url = new URL(req.originalUrl, "http://localhost");
+                const request = new Request(url, {
                     method: "POST",
                     headers: { Authorization: req.headers.authorization ?? "" },
                 });

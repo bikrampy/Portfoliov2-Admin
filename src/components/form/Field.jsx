@@ -3,6 +3,7 @@ import ColorInput from "./ColorInput";
 import GroupField from "./GroupField";
 import IconInput from "./IconInput";
 import ImageInput from "./ImageInput";
+import LinkInput from "./LinkInput";
 import ListField from "./ListField";
 import SocialLinksInput from "./SocialLinksInput";
 import "../../assets/css/Field.css";
@@ -69,7 +70,7 @@ const SocialLinkInput = ({ value, onChange, ...props }) => {
 const INPUTS = {
     text: TextInput,
     url: TextInput,
-    link: TextInput,
+    link: LinkInput,
     image: ImageInput,
     textarea: TextArea,
     lines: LinesInput,

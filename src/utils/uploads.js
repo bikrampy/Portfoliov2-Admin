@@ -1,22 +1,31 @@
 import { auth } from "../firebase";
 
-// Images that aren't uploaded yet are files of the public site, so their
-// previews come from there.
+// Files that aren't uploaded yet are part of the public site, so they are shown
+// from there.
 const SITE_URL = "https://www.beingbifrons.online";
 
 const MAX_MEGABYTES = 10; // Cloudinary's limit on the free plan.
 
-// The file types you can choose. Cloudinary checks them again, see
+// What can be uploaded. Cloudinary checks the type again, see
 // server/signUpload.js.
-export const IMAGE_TYPES = [
-    "image/jpeg",
-    "image/png",
-    "image/webp",
-    "image/avif",
-    "image/gif",
-];
+export const UPLOAD_KINDS = {
+    image: {
+        types: [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/avif",
+            "image/gif",
+        ],
+        wrongType: "Choose a JPG, PNG, WebP, AVIF or GIF image.",
+    },
+    pdf: {
+        types: ["application/pdf"],
+        wrongType: "Choose a PDF file.",
+    },
+};
 
-// The address to show an image in the admin panel: "images/a.webp" ->
+// The address to show a file in the admin panel: "images/a.webp" ->
 // "https://www.beingbifrons.online/images/a.webp".
 export const previewUrl = (address) => {
     try {
@@ -26,22 +35,28 @@ export const previewUrl = (address) => {
     }
 };
 
+// Makes Cloudinary send an uploaded image at most `maxWidth` pixels wide, in the
+// best format the visitor's browser supports.
+export const withMaxWidth = (url, maxWidth) =>
+    url.replace(
+        "/image/upload/",
+        `/image/upload/c_limit,w_${maxWidth}/q_auto/f_auto/`,
+    );
+
 // What is wrong with a chosen file, or "" if it can be uploaded.
-export const fileProblem = (file) => {
-    if (!IMAGE_TYPES.includes(file.type)) {
-        return "Choose a JPG, PNG, WebP, AVIF or GIF image.";
-    }
+export const fileProblem = (file, kind) => {
+    const { types, wrongType } = UPLOAD_KINDS[kind];
+    if (!types.includes(file.type)) return wrongType;
     if (file.size > MAX_MEGABYTES * 1024 * 1024) {
-        return `This image is too big. The limit is ${MAX_MEGABYTES} MB.`;
+        return `This file is too big. The limit is ${MAX_MEGABYTES} MB.`;
     }
     return "";
 };
 
-// Uploads an image and returns its address. Visitors get it at most `maxWidth`
-// pixels wide, in the best format their browser supports. Errors have a message
-// that can be shown.
-export const uploadImage = async (file, maxWidth, signal) => {
-    const permission = await requestJson("/api/sign-upload", {
+// Uploads a file and returns its address. Errors have a message that can be
+// shown.
+export const uploadFile = async (file, kind, signal) => {
+    const permission = await requestJson(`/api/sign-upload?kind=${kind}`, {
         method: "POST",
         headers: { Authorization: `Bearer ${await auth.currentUser.getIdToken()}` },
         signal,
@@ -52,16 +67,12 @@ export const uploadImage = async (file, maxWidth, signal) => {
         body.append(name, value);
     }
     body.append("file", file);
-    const image = await requestJson(permission.url, {
+    const uploaded = await requestJson(permission.url, {
         method: "POST",
         body,
         signal,
     });
-
-    return image.secure_url.replace(
-        "/image/upload/",
-        `/image/upload/c_limit,w_${maxWidth}/q_auto/f_auto/`,
-    );
+    return uploaded.secure_url;
 };
 
 const requestJson = async (url, options) => {
@@ -78,7 +89,7 @@ const requestJson = async (url, options) => {
     if (response.ok) return data;
     // Our own function answers with a text, Cloudinary with { message }.
     const reason = data.error?.message
-        ? `Cloudinary refused this image: ${data.error.message}`
+        ? `Cloudinary refused this file: ${data.error.message}`
         : data.error;
     throw new Error(reason ?? "Something went wrong. Try again.");
 };

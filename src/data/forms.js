@@ -6,7 +6,8 @@
 //   lines            a list of texts, one per line
 //   checkbox, color, timeZone, icon
 //   url              a web address (https://...)
-//   link             a web address, mailto:, tel: or a file of the site
+//   link             a web address, mailto:, tel:, an uploaded PDF or a file of
+//                    the site
 //   image            { maxWidth }: an uploaded image, a web address or a file of
 //                    the site. Uploads are shown at most maxWidth pixels wide:
 //                    about 3x their size on the site, for sharp screens.
@@ -121,7 +122,7 @@ const SOCIAL_LINKS = {
             name: "url",
             label: "Address",
             type: "link",
-            hint: "https://..., mailto:you@example.com, or a file such as pdfs/resume.pdf",
+            hint: "https://..., mailto:you@example.com, or a PDF. Empty the address to upload a PDF.",
             showIf: (link) => link.id !== "github",
         },
         {

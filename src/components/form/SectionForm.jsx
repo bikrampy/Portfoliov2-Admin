@@ -93,7 +93,7 @@ const SectionForm = ({ form, content, draft, onChange, onDiscard, onSave }) => {
                     </Message>
                 )}
                 {saveError && <Message tone="error">{saveError}</Message>}
-                {uploading && <Message>Uploading the image...</Message>}
+                {uploading && <Message>Uploading the file...</Message>}
                 {saved && !hasChanges && <Message>Saved.</Message>}
                 {hasChanges && !hasErrors && !saveError && !locked && (
                     <Message>You have unsaved changes.</Message>

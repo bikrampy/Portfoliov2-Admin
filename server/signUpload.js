@@ -1,4 +1,4 @@
-// Gives the admin permission to upload one image to Cloudinary. The image goes
+// Gives the admin permission to upload one file to Cloudinary. The file goes
 // straight from the browser to Cloudinary. This only signs the request, because
 // signing needs the API secret, and that must never reach the browser.
 import { createHash } from "node:crypto";
@@ -11,13 +11,23 @@ const SETTINGS = [
     "CLOUDINARY_API_SECRET",
 ];
 
-// Rules Cloudinary applies to every upload. They are part of the signature, so
-// the browser can't change them.
+// Rules Cloudinary applies to an upload, by kind (/api/sign-upload?kind=pdf).
+// They are part of the signature, so the browser can't change them.
 const UPLOAD_RULES = {
-    allowed_formats: "jpg,png,webp,avif,gif",
-    asset_folder: "portfolio",
-    // Makes bigger images smaller before they are stored.
-    transformation: "c_limit,h_1600,w_1600",
+    image: {
+        allowed_formats: "jpg,png,webp,avif,gif",
+        asset_folder: "portfolio",
+        // Makes bigger images smaller before they are stored.
+        transformation: "c_limit,h_1600,w_1600",
+    },
+    pdf: {
+        allowed_formats: "pdf",
+        asset_folder: "portfolio",
+        // Keeps the file's name in its address: resume_x1y2z3.pdf. The random
+        // part gives every upload a new address, so nobody sees an old copy.
+        use_filename: "true",
+        unique_filename: "true",
+    },
 };
 
 const refuse = (status, error) => Response.json({ error }, { status });
@@ -54,6 +64,11 @@ export const signUpload = async (request, env) => {
         ?.match(/^Bearer (.+)$/)?.[1];
     if (!idToken) return refuse(401, "Log in first.");
 
+    const kind = new URL(request.url).searchParams.get("kind");
+    if (!Object.hasOwn(UPLOAD_RULES, kind)) {
+        return refuse(400, "This kind of file can't be uploaded.");
+    }
+
     const missing = SETTINGS.filter((name) => !env[name]);
     if (missing.length > 0) {
         return refuse(
@@ -72,11 +87,11 @@ export const signUpload = async (request, env) => {
         return refuse(401, "Your login has expired. Log out and in again.");
     }
     if (userId !== env.VITE_ADMIN_UID) {
-        return refuse(403, "This account can't upload images.");
+        return refuse(403, "This account can't upload files.");
     }
 
     const fields = {
-        ...UPLOAD_RULES,
+        ...UPLOAD_RULES[kind],
         timestamp: String(Math.floor(Date.now() / 1000)),
     };
     return Response.json({

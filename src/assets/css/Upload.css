@@ -1,4 +1,4 @@
-.image-input {
+.upload {
     margin-top: 6px;
 }
 
@@ -10,7 +10,13 @@
     border: 1px solid var(--color-border);
 }
 
-.image-input .message {
+.upload .message {
     margin: 8px 0 0;
+    font-size: 14px;
+}
+
+.upload-open {
+    margin-left: 12px;
+    color: var(--color-white);
     font-size: 14px;
 }
